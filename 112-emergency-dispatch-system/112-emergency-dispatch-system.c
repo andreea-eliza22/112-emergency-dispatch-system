@@ -1,4 +1,3 @@
-//RADU Eliza Andreea - 315CC
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
