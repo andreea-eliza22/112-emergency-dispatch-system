@@ -1,0 +1,87 @@
+PUNCTAJ OBTINUT LA CHECKER: 120/120
+
+STRUCTURI:
+-> unit: defineste un echipaj de interventie
+-> incident: defineste un incident
+-> intervention: defineste o interventie (determinata de un echipaj de 
+interventie si un incident)
+-> node_inc: defineste un nod in lisa de incidente
+-> TDoubleLinkedList_inc: defineste lista dublu inlantuita circulara cu 
+santinela, pentru incidente
+-> node_int: defineste un nod in lista de interventii
+-> TDoubleLinkedList_int: defineste lista dublu inlantuita circulara cu 
+santinela, pentru interventii
+-> node_queue_inc: defineste un nod intr-o coada de incidente
+-> Queue_inc: defineste o coada de incidente
+-> node_units: defineste un nod in coada de pointeri catre echipajele de 
+interventie
+-> Queue_units: defineste o coada de pointeri catre echipajele de interventie
+-> node_stack_int: defineste un nod in stiva de interventii demarate
+-> Stack: defineste stiva interventiilor care au fost demarate
+
+OPERATII CU STRUCTURI DE DATE:
+-> pentru lista de incidente dublu inlantuita circulara cu santinela: 
+-   init_inc: initializeaza lista cu incidentul fictiv
+-   add_end_inc: adauga un element la sfarsitul listei de incidente
+-   free_list_inc: elibereaza lista de incidente
+-> pentru lista de interventii dublu inlantuita circulara cu santinela:
+-   init_int: initializarea listei de interventii
+-   elim_int: sterge o interventie din lista de interventii
+-   add_end_int: adauga o interventie la sfarsitul listei de interventii
+-   free_list_int: elibereaza lista de interventii
+-> pentru cozile de incidente (cele de prioritate):
+-   initQueue_inc: initializarea cozii
+-   push_inc: adaugarea unui incident la sfarsitul cozii
+-   push_front_inc: adaugarea unui incident la inceputul cozii
+-   pop_inc: eliminarea primului incident din coada
+-   freeQueue_inc: elibereaza coada
+-   is_empty_inc: verifica daca este vida coada
+-> pentru coada de disponibilitate:
+-   initQueue_units: initializeaza coada de disponibilitate
+-   push_units: adauga un element in coada de disponibilitate
+-   pop_units: elimina primul element din coada de disponibilitate
+-   freeQueue_units: elibereaza coada de disponibilitate
+-   is_empty_units: verifica daca este vida coada
+-> pentru stiva:
+-   initStack: initializeaza stiva
+-   add_Stack: adauga un element in varful stivei
+-   pop_Stack: elimina elementul din varful stivei
+-   freeStack: elibereaza Stiva
+
+
+FUNCTIONALITATI:
+-> ADD_INCIDENT: 
+-   primim un incident nou, ii setam statusul la "queued", apoi il adaugam
+la finalul listei de incidente
+-   in functie de prioritatea incidentului (low, medium, respectiv high), 
+acesta va fi adaugat in coada de asteptare specifica (queue_low, queue_medium, 
+respectiv queue_high)
+-> SHOW_INCIDENT: afisam detaliile despre un incident
+-> CHECK_UNITS_AVAILABILITY: afiseaza numarul echipajelor de interventie 
+disponibile
+-> SHOW_UNIT: se afiseaza detalii despre un echipaj de interventie
+-> DISPATCH:
+-   verificam existenta incidentelor care trebuie remediate in cozile de 
+asteptare si a echipajelor de interventie disponibile in coada de 
+disponibilitate
+-   respectam regula de prioritizare: intai verificam queue_high, apoi 
+queue_medium si in cele din urma queue_low
+-   in functie de coada de asteptare corespunzatoare, efectuam operatiile: 
+schimbam statusul incidentului la "intervened", setam primul echipaj de 
+interventie ca fiind indisponibil, adaugam incidentul laa sfarsitul listei de 
+interventii, salvam in stiva de interventii demarate un pointer catre 
+interventie, eliminam incidentul din coada de asteptare si eliminam echipajul 
+de interventie devenit indisponibil
+-> UNDO_LAST_DISPATCH
+-   gasim prima interventie nefinalizata din stiva de interventii demarate, 
+ii schimbam statusul la "queued", iar echipajul de interventie asociat 
+acesteia devine disponibil
+-   adaugam interventia sistata la inceputul cozii sale specifice de asteptare
+-   stergem interventia din lista de interventii si din varful stivei de 
+interventii demarate
+-> SOLVED_INCIDENT: dupa ce finalizam interventia demarata pentru remedierea 
+incidentului dat, marcam statusul incidentului cu "solved", schimbam echipajul 
+de interventie asociat incidentului pentru a fi din nou disponibil si adaugam 
+echipajul la finalul cozii de disponibilitate
+-> SHOW_INTERVENTIONS: afisam informatii despre toate interventiile din sistem, 
+in ordinea in care au fost memorate in lista de interventii
